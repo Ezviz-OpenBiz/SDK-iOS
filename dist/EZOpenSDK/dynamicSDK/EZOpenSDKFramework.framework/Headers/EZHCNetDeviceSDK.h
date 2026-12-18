@@ -45,6 +45,14 @@ typedef NS_ENUM(int, EZEncryptType) {
 + (void)initSDK;
 
 /**
+ 设置日志开关
+
+ @param enable 开关
+ @param logFilePath 日志路径
+ */
++ (void)setDebugLogEnable:(BOOL)enable logFilePath:(NSString *)logFilePath;
+
+/**
  开始搜索局域网设备
 
  @param searchCallback 搜索结果回调，每搜到一个设备都会回调一次，设备信息EZSADPDeviceInfo

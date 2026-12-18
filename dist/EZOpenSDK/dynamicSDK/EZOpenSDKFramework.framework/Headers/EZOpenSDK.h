@@ -80,14 +80,23 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  *  设置是否缓存sdk中的码流文件，用于码流调试；打开后，每次取流都会将码流保存到沙盒中
  *  在debug模式下设置开启，release下必须关闭或者删除，否则沙盒中会产生大量的码流文件，占用手机存储空间
- *  视频码流路径：应用沙盒/Documents/ezopensdk/EZSavedStreamData
- *  对讲码流路径：应用沙盒/Documents/ezopensdk/EZSavedIntercomData
+ *  视频码流路径：应用沙盒/Library/Caches/ezopensdk/streams
+ *  对讲码流路径：应用沙盒/Library/Caches/ezopensdk/streams/intercom
  *  录制码流路径：应用沙盒/tmp
+ *  下载码流路径（卡录像）：应用沙盒/Library/Caches/ezopensdk/records/devicerecord
+ *  下载码流路径（云录像）：应用沙盒/Library/Caches/ezopensdk/records/cloudrecord
  *  @param enable 是否打开，默认NO
  *
  *  @return YES/NO
  */
 + (BOOL)setDebugStreamEnable:(BOOL)enable;
+
+/**
+ *  获取码流调试开关状态
+ *
+ *  @return YES-开启 NO-关闭
+ */
++ (BOOL)getDebugStreamEnable;
 
 /**
  *  账户注销接口
@@ -333,6 +342,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  *  对某一设备进行p2p预连接操作
+ *  注意：必须在 initLibWithAppKey 和 setAccessToken（小权限模式为 setHttpToken）都调用完成后才能调用
  *
  *  @param deviceSerial 设备序列号
  */
@@ -854,6 +864,23 @@ NS_ASSUME_NONNULL_BEGIN
                  command:(EZDisplayCommand)command
                   result:(void (^)(NSError * __nullable error))resultBlock;
 
+/**
+ *  云台 3D 定位控制（运动到点）
+ *
+ *  @param deviceSerial 设备序列号
+ *  @param cameraNo     通道号
+ *  @param pointX       目标点 x 坐标，取值 [0,1]，坐标原点为图像左上角，精度 0.001
+ *  @param pointY       目标点 y 坐标，取值 [0,1]，坐标原点为图像左上角，精度 0.001
+ *  @param resultBlock  回调block，当error为空时表示操作成功
+ *
+ *  @return operation
+ */
++ (NSURLSessionDataTask *)controlPTZ3DPosition:(NSString *)deviceSerial
+                                      cameraNo:(NSInteger)cameraNo
+                                        pointX:(CGFloat)pointX
+                                        pointY:(CGFloat)pointY
+                                        result:(void (^)(NSError * __nullable error))resultBlock;
+
 #pragma mark - 告警相关Api
 
 /**
@@ -1049,6 +1076,28 @@ NS_ASSUME_NONNULL_BEGIN
                                               cameraNo:(NSInteger)cameraNo
                                                account:(NSString *)account
                                             completion:(void (^)(NSError *error))completion;
+
+/**
+ *  查询设备免接听状态
+ *  @param deviceSerial                  设备序列号
+ *  @param completion                       回调block，enable为YES表示免接听已开启，NO表示免接听已关闭
+ *
+ *  @return operation
+ */
++ (NSURLSessionDataTask *)getDeviceAutoAnswerStatus:(NSString *)deviceSerial
+                                         completion:(void (^)(BOOL enable, NSError *error))completion;
+
+/**
+ *  设置设备免接听状态
+ *  @param deviceSerial                  设备序列号
+ *  @param enable                             YES 开启免接听，NO 关闭免接听
+ *  @param completion                       回调block，error为空表示设置成功
+ *
+ *  @return operation
+ */
++ (NSURLSessionDataTask *)setDeviceAutoAnswerStatus:(NSString *)deviceSerial
+                                             enable:(BOOL)enable
+                                         completion:(void (^)(NSError *error))completion;
 
 #pragma mark - WiFi配网相关Api
 
@@ -1281,15 +1330,6 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)uploadSDKCloudRecordImage:(NSData *)imageData completion:(void (^)(NSString *storageId, NSError *error))completion;
 
 #pragma mark - 海康专用Api
-
-/**
- *  设置SDK中的XLog是否可用，需在初始化sdk之前调用
- *
- *  @param enable 是否可用，默认可用
- *
- *  @return YES/NO
- */
-+ (BOOL)setXLogEnable:(BOOL)enable;
 
 /**
  *  设置研究院播放库日志级别，需在初始化sdk之前调用；默认为2:INFO

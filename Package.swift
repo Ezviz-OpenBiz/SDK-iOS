@@ -31,8 +31,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "EZOpenSDKFramework",
-            url: "https://github.com/Ezviz-OpenBiz/SDK-iOS/releases/download/5.34/EZOpenSDKFramework.xcframework.zip",
-            checksum: "f7d9043c781910cab519b5cb89508917d849a094f1df11507eec02d495e2742d"
+            url: "https://github.com/Ezviz-OpenBiz/SDK-iOS/releases/download/5.35/EZOpenSDKFramework.xcframework.zip",
+            checksum: "2928dc61e681d60ecae48148ceb1d0adfd51ebacae49a4866ca77088f25d1bb6"
         ),
     ]
 )

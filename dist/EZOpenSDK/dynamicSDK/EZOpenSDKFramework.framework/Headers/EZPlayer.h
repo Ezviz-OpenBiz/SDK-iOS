@@ -154,7 +154,7 @@ typedef NS_ENUM(NSInteger, EZPlaybackRate) {
 - (void)player:(EZPlayer *)player didReceivedRealTimeFrameRate:(NSInteger)frameRate;
 
 /**
- * 播放卡顿回调，预览/回放过程中画面卡顿时回调一次，回放seek过程中不回调；在主线程回调
+ * 播放卡顿回调，预览/回放过程中画面卡顿时回调一次，回放seek过程中及非播放中（如回放暂停）不回调；在主线程回调
  *
  * @param player 播放器对象
  * @param delayInMS 卡顿时长（毫秒）
@@ -346,6 +346,13 @@ typedef NS_ENUM(NSInteger, EZPlaybackRate) {
  *  @return YES/NO
  */
 - (BOOL)stopVoiceTalk;
+
+/**
+ * 获取当前对讲类型，对讲成功后调用才有意义
+ *
+ * @return 对讲类型：-1未知，2 tts对讲，4 qos对讲
+ */
+- (NSInteger)getTalkType;
 
 /**
  * 设置对讲本地采集音量大小回调时间间隔；默认为0，响度不回调；单位：秒

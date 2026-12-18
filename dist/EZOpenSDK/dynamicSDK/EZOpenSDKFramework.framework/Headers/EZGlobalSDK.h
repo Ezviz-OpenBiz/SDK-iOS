@@ -69,15 +69,6 @@ NS_ASSUME_NONNULL_BEGIN
 + (BOOL)setDebugLogEnable:(BOOL)enable;
 
 /**
- *  设置SDK中的XLog是否可用，需在初始化sdk之前调用
- *
- *  @param enable 是否可用，默认可用
- *
- *  @return YES/NO
- */
-+ (BOOL)setXLogEnable:(BOOL)enable;
-
-/**
  *  设置debug日志回调,需在初始化sdk之前调用
  *
  *  @param logCallback 日志回调
@@ -87,13 +78,20 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  *  设置是否缓存sdk中的码流文件，用于码流调试；打开后，每次取流都会将码流保存到沙盒中
  *  在debug模式下设置开启，release下必须关闭或者删除，否则沙盒中会产生大量的码流文件，占用手机存储空间
- *  视频码流路径：沙盒/Documents/ezopensdk/EZSavedStreamData
- *  对讲码流路径：沙盒/Documents/ezopensdk/EZSavedIntercomData
+ *  视频码流路径：沙盒/Library/Caches/ezopensdk/streams
+ *  对讲码流路径：沙盒/Library/Caches/ezopensdk/streams/intercom
  *  @param enable 是否打开，默认NO
  *
  *  @return YES/NO
  */
 + (BOOL)setDebugStreamEnable:(BOOL)enable;
+
+/**
+ *  获取码流调试开关状态
+ *
+ *  @return YES-开启 NO-关闭
+ */
++ (BOOL)getDebugStreamEnable;
 
 /**
  *  打开授权登录中间页面接口
